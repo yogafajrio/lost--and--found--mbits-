@@ -1,0 +1,49 @@
+
+### 1. Tambah laporan
+POST http://localhost:3000/api/laporan
+Content-Type: application/json
+
+{
+  "id_kategori": 1,
+  "jenis_laporan": "Hilang",
+  "nama_barang": "HP Samsung A55",
+  "deskripsi": "HP warna biru dengan casing transparan.",
+  "lokasi_kejadian": "Ruang kelas B-201",
+  "lokasi_penyimpanan": "",
+  "no_wa_pelapor": "081234567899"
+}
+
+### 2. Edit laporan ID 6
+PUT http://localhost:3000/api/laporan/6
+Content-Type: application/json
+
+{
+  "id_kategori": 1,
+  "jenis_laporan": "Hilang",
+  "nama_barang": "HP Samsung A55",
+  "deskripsi": "HP warna biru dengan casing transparan dan stiker kecil.",
+  "lokasi_kejadian": "Ruang kelas B-201",
+  "lokasi_penyimpanan": "",
+  "no_wa_pelapor": "081234567899",
+  "status": "Aktif"
+}
+
+### 3. Coba klaim laporan ID 6
+PUT http://localhost:3000/api/laporan/6
+Content-Type: application/json
+
+{
+  "id_kategori": 1,
+  "jenis_laporan": "Hilang",
+  "nama_barang": "HP Samsung A55",
+  "deskripsi": "HP warna biru dengan casing transparan dan stiker kecil.",
+  "lokasi_kejadian": "Ruang kelas B-201",
+  "lokasi_penyimpanan": "",
+  "no_wa_pelapor": "081234567899",
+  "status": "Diklaim",
+  "nama_pengambil": "Yoga",
+  "nrp_pengambil": "5020000001"
+}
+
+### 4. Coba hapus laporan ID 6
+DELETE http://localhost:3000/api/laporan/6
